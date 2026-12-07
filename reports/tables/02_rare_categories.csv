@@ -1,0 +1,8 @@
+column,categories,categories with < 100 bookings,bookings in those rare categories,examples
+country,176,142,2334,"HRV, DZA, EST, IRN, ZAF"
+reserved_room_type,9,1,6,L
+market_segment,7,0,0,
+distribution_channel,4,0,0,
+deposit_type,3,0,0,
+meal,4,0,0,
+customer_type,4,0,0,

@@ -1,0 +1,6 @@
+success criterion (Notebook 01),result,met
+ROC-AUC ≥ 0.85 on test,0.883,True
+Recall ≥ 0.70 at chosen threshold,0.761,True
+Precision ≥ 0.60 at chosen threshold,0.630,True
+"Better than ""always not cancelled""","F1 0.690 vs 0, accuracy 0.811 vs 0.725",True
+Small CV→test drop (generalisation),CV 0.876 → test 0.883,True

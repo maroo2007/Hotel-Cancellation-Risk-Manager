@@ -1,0 +1,4 @@
+deposit_type,bookings,actual cancel rate,mean predicted risk,recall (cancellations caught),false-alarm rate (FP / not cancelled),error rate
+No Deposit,17197,0.267,0.27,0.751,0.17,0.191
+Non Refund,224,0.938,0.928,0.995,0.357,0.027
+Refundable,25,0.24,0.185,0.667,0.053,0.12

@@ -1,0 +1,33 @@
+{
+  "selected_model": "Random Forest",
+  "params": {
+    "n_estimators": 200,
+    "min_samples_leaf": 2,
+    "max_features": "sqrt",
+    "max_depth": null,
+    "class_weight": "balanced_subsample"
+  },
+  "cv_val_roc_auc_mean": 0.876102900572454,
+  "cv_val_roc_auc_std": 0.0008293873720332165,
+  "cv_val_f1_mean": 0.6772471503133561,
+  "feature_set": "engineered",
+  "seed": 42,
+  "all_tuned_params": {
+    "Logistic Regression": {
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    "KNN": {
+      "weights": "distance",
+      "p": 1,
+      "n_neighbors": 75
+    },
+    "Random Forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "max_depth": null,
+      "class_weight": "balanced_subsample"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+hotel,lead_time,arrival_date_year,arrival_date_month,arrival_date_week_number,arrival_date_day_of_month,stays_in_weekend_nights,stays_in_week_nights,adults,children,babies,meal,country,market_segment,distribution_channel,is_repeated_guest,previous_cancellations,previous_bookings_not_canceled,reserved_room_type,deposit_type,agent,company,days_in_waiting_list,customer_type,adr,total_of_special_requests
+Resort Hotel,343,2016,September,39,21,0,4,2.0,0.0,0.0,HB,BEL,Corporate,Corporate,0,0,0,A,No Deposit,183,,0,Transient-Party,94.0,0
+Resort Hotel,6,2016,October,44,26,0,1,2.0,0.0,0.0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,No Deposit,177,,0,Transient,46.0,2
+Resort Hotel,2,2016,August,34,19,0,1,1.0,0.0,0.0,BB,CHN,Corporate,Corporate,0,0,0,A,No Deposit,,59,0,Transient,160.0,0
+Resort Hotel,17,2016,November,47,17,0,3,1.0,0.0,0.0,BB,FIN,Online TA,TA/TO,0,0,0,D,No Deposit,240,,0,Transient-Party,62.0,2
+Resort Hotel,0,2016,July,31,26,0,2,2.0,0.0,0.0,BB,CHN,Direct,Direct,0,0,0,G,No Deposit,250,,0,Transient,249.0,0
+Resort Hotel,0,2017,January,4,28,0,1,2.0,0.0,0.0,BB,PRT,Direct,Direct,1,0,5,A,No Deposit,,,0,Transient,53.0,1
+City Hotel,4,2015,August,33,12,0,2,1.0,0.0,0.0,BB,PRT,Online TA,TA/TO,0,0,0,A,No Deposit,9,,0,Transient,88.0,1
+Resort Hotel,1,2017,February,8,22,0,1,1.0,0.0,0.0,BB,PRT,Direct,Direct,0,0,0,D,No Deposit,,,0,Transient,61.2,0
+Resort Hotel,146,2016,September,39,24,2,5,2.0,0.0,0.0,BB,GBR,Direct,Direct,0,0,0,G,No Deposit,,,0,Transient,156.0,2
+City Hotel,185,2017,July,27,5,2,5,2.0,1.0,0.0,BB,DNK,Online TA,TA/TO,0,0,0,A,No Deposit,9,,0,Transient,125.1,0
+Resort Hotel,4,2016,March,12,16,2,4,2.0,0.0,0.0,BB,BRA,Online TA,TA/TO,0,0,0,D,No Deposit,240,,0,Transient,59.67,1
+Resort Hotel,114,2017,July,30,27,2,6,2.0,0.0,0.0,HB,PRT,Direct,Direct,0,0,0,E,No Deposit,,,0,Transient,185.0,1
+City Hotel,125,2017,April,16,20,0,3,2.0,0.0,0.0,BB,PRT,Groups,TA/TO,0,0,0,A,Non Refund,33,,0,Transient,85.0,0
+City Hotel,16,2016,May,22,25,0,1,2.0,0.0,0.0,BB,DEU,Offline TA/TO,TA/TO,0,0,0,D,No Deposit,6,,0,Transient,107.0,0
+City Hotel,49,2016,March,14,28,1,3,2.0,0.0,0.0,BB,DEU,Offline TA/TO,TA/TO,0,0,0,A,No Deposit,27,,0,Transient,43.5,0
+Resort Hotel,0,2017,March,13,31,0,1,2.0,0.0,0.0,BB,PRT,Direct,Direct,0,0,0,A,No Deposit,,,0,Transient,80.0,0
+City Hotel,1,2015,December,53,30,0,3,2.0,0.0,0.0,BB,FRA,Online TA,TA/TO,0,0,0,A,No Deposit,9,,0,Transient,127.0,1
+Resort Hotel,5,2016,January,2,9,2,2,1.0,0.0,0.0,BB,FIN,Online TA,TA/TO,0,0,0,A,No Deposit,242,,0,Transient,48.0,1
+City Hotel,95,2016,June,24,10,2,2,2.0,0.0,0.0,BB,BRA,Online TA,TA/TO,0,0,0,A,No Deposit,9,,0,Transient-Party,119.85,1
+Resort Hotel,1,2016,July,31,30,0,1,2.0,0.0,0.0,BB,GBR,Online TA,TA/TO,0,0,0,D,No Deposit,240,,0,Transient,191.1,1
+Resort Hotel,343,2016,September,39,21,0,4,0.0,0.0,0.0,HB,BEL,Corporate,Corporate,0,0,0,A,No Deposit,183,,0,Transient-Party,94.0,0
+Resort Hotel,6,2016,October,44,26,0,1,2.0,0.0,0.0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,No Deposit,177,,0,Transient,-10.0,2

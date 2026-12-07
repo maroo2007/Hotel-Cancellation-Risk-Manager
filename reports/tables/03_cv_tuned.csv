@@ -1,0 +1,4 @@
+,val_roc_auc,train_roc_auc,val_f1,train_f1,val_precision,val_recall,val_accuracy,fit time / fold (s),predict time / 1000 rows (s),complexity
+Logistic Regression,0.809 ± 0.002,0.809 ± 0.003,0.600 ± 0.003,0.600 ± 0.008,0.508 ± 0.003,0.734 ± 0.007,0.731 ± 0.002,0.94,0.006,93 coefficients + intercept
+KNN,0.825 ± 0.002,1.000 ± 0.000,0.532 ± 0.007,0.995 ± 0.001,0.731 ± 0.005,0.418 ± 0.010,0.798 ± 0.001,0.52,1.237,"stores 55,828 training rows (no compact model)"
+Random Forest,0.876 ± 0.001,0.987 ± 0.001,0.677 ± 0.004,0.894 ± 0.005,0.664 ± 0.004,0.691 ± 0.008,0.819 ± 0.002,6.27,0.032,"200 trees, 2,435,622 nodes, mean depth 49"

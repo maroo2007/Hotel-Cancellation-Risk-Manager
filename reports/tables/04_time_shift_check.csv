@@ -1,0 +1,2 @@
+train rows,test rows (2017),cancel rate train,cancel rate 2017,ROC-AUC on 2017,ROC-AUC random split (test)
+55597,31633,0.25,0.319,0.7921,0.8831

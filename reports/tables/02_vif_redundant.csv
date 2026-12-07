@@ -1,0 +1,9 @@
+,VIF if we kept total_nights AND both stay columns
+stays_in_weekend_nights,1000799917193443.5
+stays_in_week_nights,1000799917193443.5
+adults,1.17
+children,1.15
+babies,1.0
+adr,1.29
+lead_time,1.13
+total_nights,1000799917193443.5

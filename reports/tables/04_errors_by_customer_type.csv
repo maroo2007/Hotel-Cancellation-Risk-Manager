@@ -1,0 +1,5 @@
+customer_type,bookings,actual cancel rate,mean predicted risk,recall (cancellations caught),false-alarm rate (FP / not cancelled),error rate
+Contract,636,0.151,0.163,0.948,0.059,0.058
+Group,92,0.13,0.105,0.583,0.012,0.065
+Transient,14392,0.303,0.306,0.762,0.199,0.211
+Transient-Party,2326,0.143,0.146,0.711,0.06,0.093

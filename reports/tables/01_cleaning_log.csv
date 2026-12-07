@@ -1,0 +1,12 @@
+step,action,rows / cells affected,rows after
+labels,meal 'Undefined' -> 'SC' (both mean 'no meal package' in the dataset description),1169,119390
+labels,market_segment 'Undefined' -> missing (filled as 'Missing' category in the pipeline),2,119390
+labels,distribution_channel 'Undefined' -> missing (filled as 'Missing' category in the pipeline),5,119390
+labels,"country 'CN' (2-letter code, all others are 3-letter ISO) -> 'CHN'",1279,119390
+duplicates,drop rows identical in all 32 columns (no booking ID exists to tell them apart),31994,87396
+invalid,"drop bookings with 0 adults, 0 children and 0 babies (no guest)",166,87230
+invalid,adr: adr < 0 or > 1000 (one -6.38 and one 5400; next highest is 510) -> missing,2,87230
+invalid,adults: adults > 6 in one room (10-55: group lists entered as one booking) -> missing,13,87230
+invalid,children: children > 5 (one row with 10) -> missing,1,87230
+invalid,babies: babies > 5 (rows with 9 and 10) -> missing,2,87230
+invalid,required_car_parking_spaces: more than 3 parking spaces (two rows with 8) -> missing,2,87230

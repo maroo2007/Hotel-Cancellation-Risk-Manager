@@ -1,0 +1,5 @@
+,features (raw cols -> model cols),val ROC-AUC,val F1,val recall
+Logistic Regression | base,base,0.8047 ± 0.0020,0.5004,0.4016
+Logistic Regression | engineered,engineered,0.8082 ± 0.0022,0.5107,0.4113
+Random Forest | base,base,0.8711 ± 0.0022,0.6445,0.5786
+Random Forest | engineered,engineered,0.8706 ± 0.0014,0.6399,0.5730

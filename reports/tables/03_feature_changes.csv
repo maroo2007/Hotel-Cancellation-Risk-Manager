@@ -1,0 +1,22 @@
+feature,action,how / why
+total_nights,CREATED,stays_in_weekend_nights + stays_in_week_nights
+total_guests,CREATED,adults + children + babies
+has_children,CREATED,1 if children + babies > 0
+adr_per_person,CREATED,adr / total_guests (price paid per guest per night)
+prev_cancel_rate,CREATED,previous_cancellations / all previous bookings (0 if no history)
+has_agent,CREATED,1 if booked through a travel agent (agent ID present)
+has_company,CREATED,1 if paid by a company (company ID present)
+is_weekend_stay,CREATED,1 if the stay includes at least one weekend night
+arrival_weekday,CREATED,day of the week of the arrival date (from year / month / day)
+"month_sin, month_cos",CREATED,arrival month placed on a circle (December is next to January)
+"country, market_segment, ... (9 categoricals)",MODIFIED,"missing -> ""Missing"" category; categories with < 100 training rows grouped into ""infrequent""; one-hot encoded"
+15 numeric features,MODIFIED,"median imputation + standardisation (mean 0, std 1), fitted on training data"
+"stays_in_week_nights, children, babies",REMOVED,replaced by total_nights / total_guests / has_children (exact sums -> infinite VIF)
+"arrival_date_week_number, arrival_date_day_of_month, arrival_date_month",REMOVED,replaced by month_sin / month_cos and arrival_weekday
+"agent, company",REMOVED,ID-like codes; replaced by has_agent / has_company flags
+arrival_date_year,REMOVED,future years never appear in training; used only to compute the weekday
+reservation_status,REMOVED (leakage),final status (Canceled / Check-Out / No-Show) = the answer itself
+reservation_status_date,REMOVED (leakage),"date of the final status, set when the booking is cancelled or checked out"
+assigned_room_type,REMOVED (leakage),room assigned at check-in; differs from the reserved room almost only for guests who arrived
+booking_changes,REMOVED (leakage),"changes accumulate until check-in or cancellation, so the value is not known at booking time"
+required_car_parking_spaces,REMOVED (leakage),"0 of 7,300+ bookings with a parking request were cancelled: almost certainly recorded at arrival"

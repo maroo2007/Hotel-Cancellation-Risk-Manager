@@ -1,0 +1,8 @@
+market_segment,bookings,actual cancel rate,mean predicted risk,recall (cancellations caught),false-alarm rate (FP / not cancelled),error rate
+Aviation,38,0.184,0.152,0.143,0.097,0.237
+Complementary,145,0.145,0.091,0.048,0.008,0.145
+Corporate,850,0.106,0.102,0.378,0.022,0.086
+Direct,2338,0.141,0.117,0.291,0.025,0.122
+Groups,992,0.274,0.271,0.897,0.078,0.085
+Offline TA/TO,2781,0.151,0.157,0.835,0.088,0.1
+Online TA,10301,0.355,0.366,0.8,0.272,0.247

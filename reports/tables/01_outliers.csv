@@ -1,0 +1,9 @@
+column,Q1,Q3,IQR upper fence,max,IQR outliers,|z| > 3,skew
+lead_time,11.0,125.0,296.0,737.0,2396,1049,1.43
+adr,72.0,134.0,227.0,5400.0,2490,628,10.92
+stays_in_weekend_nights,0.0,2.0,5.0,19.0,220,290,1.41
+stays_in_week_nights,1.0,4.0,8.5,50.0,1531,1531,2.69
+adults,2.0,2.0,2.0,55.0,22899,76,19.86
+days_in_waiting_list,0.0,0.0,0.0,391.0,860,661,19.4
+total_of_special_requests,0.0,1.0,2.5,5.0,2673,356,1.08
+previous_cancellations,0.0,0.0,0.0,26.0,1685,278,34.32

@@ -1,0 +1,7 @@
+,BEFORE (raw),AFTER (clean)
+rows,119390.0,87230.0
+exact duplicate rows,31994.0,0.0
+missing cells (excl. agent/company),492.0,478.0
+"invalid values (price, guests, parking)",200.0,0.0
+'Undefined' / inconsistent labels,2455.0,0.0
+cancellation rate,0.37,0.275
