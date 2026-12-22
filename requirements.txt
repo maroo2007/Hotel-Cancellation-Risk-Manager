@@ -1,4 +1,4 @@
-# Python 3.11+ (developed and tested with Python 3.13)
+# Python 3.11+ (developed and tested with Python 3.13; the app and notebooks 01-04 also run on 3.14)
 # scikit-learn is pinned because the saved model (models/hotel_cancel_model.joblib) was created with this version.
 # If you must use another version, rebuild the model with:  python src/train_final_model.py
 scikit-learn==1.9.1
@@ -13,3 +13,7 @@ joblib>=1.4
 streamlit>=1.40
 notebook
 ipykernel
+# Optional (bonus notebook 02b only): ydata-profiling does not support Python 3.14 yet, so it is skipped there.
+# It still imports pkg_resources, which setuptools 81+ removed, hence the setuptools pin.
+ydata-profiling>=4.12; python_version < "3.14"
+setuptools<81; python_version < "3.14"

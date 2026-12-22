@@ -4,6 +4,8 @@ A machine-learning decision-support tool. When a hotel booking is confirmed, it 
 
 *Project idea #36 (Travel & Hospitality) · Task: supervised binary classification · Final model: Random Forest + isotonic calibration · App: Streamlit*
 
+![Workflow](docs/diagrams/ml_workflow.png)
+
 ---
 
 ## 1. Results at a glance (untouched test set, 17,446 bookings)
@@ -33,7 +35,15 @@ Hotel-Cancellation-Risk-Manager/
 ├── README.md                     ← this file (workflow, provenance, launch guide)
 ├── requirements.txt              ← dependencies
 ├── docs/
-│   └── REQUIREMENTS_CHECKLIST.md ← every requirement → where it is answered
+│   ├── REQUIREMENTS_CHECKLIST.md ← every requirement → where it is answered
+│   ├── DISCUSSION_GUIDE.md   ← viva guide: What / Why / Output / Interpretation / Benefit / Limitations for every key piece of code
+│   ├── CHANGES.md            ← exactly what was added or changed compared with the original repository
+│   ├── FEATURES.md           ← features created / modified / removed, with and without comparison, SHAP ranking
+│   ├── diagrams/ml_workflow.png
+│   └── screenshots/          ← app screenshots
+├── demo/
+│   ├── app_demo.mp4          ← 72 s demo video (original soundtrack)
+│   └── scripts/              ← how the video was made (reference only)
 ├── data/
 │   ├── raw/hotel_bookings.csv          ← original dataset (unchanged)
 │   ├── processed/hotel_bookings_clean.csv  ← output of Notebook 01
@@ -41,6 +51,7 @@ Hotel-Cancellation-Risk-Manager/
 ├── notebooks/                    ← run in order 01 → 04
 │   ├── 01_Problem_Data_Understanding_Cleaning.ipynb
 │   ├── 02_EDA.ipynb
+│   ├── 02b_EDA_Bonus.ipynb       ← optional EDA items: log1p, pairplot, PCA, automated report
 │   ├── 03_Preprocessing_and_Modeling.ipynb
 │   └── 04_Evaluation_Reliability_XAI.ipynb
 ├── src/
@@ -52,8 +63,11 @@ Hotel-Cancellation-Risk-Manager/
 │   ├── model_metadata.json       ← input schema, categories, metrics, versions
 │   └── selection.json            ← chosen model and hyper-parameters (from Notebook 03)
 ├── app/
-│   └── app.py                    ← Streamlit application
+│   └── app.py                    ← Streamlit application (vintage-hotel theme)
+├── .streamlit/
+│   └── config.toml               ← app colours and font
 └── reports/
+    ├── 02b_automated_eda_report.html ← automated EDA report (open in a browser)
     ├── figures/                  ← every plot from the notebooks (PNG)
     └── tables/                   ← every result table (CSV)
 ```
@@ -86,6 +100,7 @@ Hotel-Cancellation-Risk-Manager/
 3. **EDA (NB 02).**
    * Distributions, cancellation rate per category, statistical tests, correlation, VIF (multicollinearity) and rare categories.
    * At least three evidence-based insights, e.g. lead time, the Non-Refund paradox, special requests and online agencies.
+   - **Optional extras (NB 02b):** skewness before/after `log1p` (it helps `lead_time` and `total_nights`, but not `adr` or zero-inflated counts), a pairplot coloured by cancellation, a PCA (8 numeric features; 2 components explain about 41%, 5 reach 80%) and an automated EDA report (`reports/02b_automated_eda_report.html`). Leakage columns are excluded.
 4. **Preprocessing (NB 03).**
    * Stratified 80/20 split.
    * Everything is inside one scikit-learn `Pipeline` (imputation, scaling, one-hot encoding with rare categories grouped), so it is fitted **on training data only**.
@@ -111,7 +126,7 @@ Hotel-Cancellation-Risk-Manager/
 
 ### 5.1 Install (once)
 
-Use Python 3.10+ and open a terminal **inside this folder**:
+Use Python 3.11 or newer (3.13 and 3.14 both work) and open a terminal **inside this folder**:
 
 ```bash
 python -m venv .venv
@@ -157,8 +172,61 @@ jupyter notebook notebooks/
 
 Run them in order 01 → 04. Notebook 04 takes about 10 minutes because of SHAP.
 
+The bonus notebook `02b_EDA_Bonus.ipynb` is optional. Its automated report uses `ydata-profiling`, which needs Python 3.13 or older; on Python 3.14 `pip` skips it automatically, and everything else still works.
+
 ---
 
 ## 6. Responsible use
 
 The score supports staff decisions. It must **never** be used to refuse a booking or to treat guests differently because of their nationality or any personal characteristic. Use it for actions that are harmless to the guest, such as a confirmation email or a reminder. Re-train and monitor it before using it on new data, a new season or another hotel.
+
+## 7. Application preview
+
+![Booking form](docs/screenshots/app_form.png)
+![Result with SHAP explanation](docs/screenshots/app_result.png)
+
+The interface uses a vintage-hotel theme (colours in `.streamlit/config.toml` and the CSS block at the top of `app/app.py`). The prediction logic is unchanged.
+
+## 8. Figures gallery
+
+All figures are in `reports/figures/`; tables behind them are in `reports/tables/`. Features are documented in [docs/FEATURES.md](docs/FEATURES.md). Demo video: [demo/app_demo.mp4](demo/app_demo.mp4).
+
+**Data and cleaning (NB 01)**
+
+![Target balance](reports/figures/01_target_balance.png)
+![Missing values](reports/figures/01_missing_values.png)
+![Outliers](reports/figures/01_outlier_boxplots.png)
+![Quality before and after](reports/figures/01_quality_before_after.png)
+
+**EDA (NB 02 and 02b)**
+
+![Numeric histograms](reports/figures/02_numeric_histograms.png)
+![Boxplots](reports/figures/02_boxplots.png)
+![Categorical counts](reports/figures/02_categorical_counts.png)
+![Cancellation rate by category](reports/figures/02_cancel_rate_by_category.png)
+![Correlation heatmap](reports/figures/02_correlation_heatmap.png)
+![Scatter plots](reports/figures/02_scatter.png)
+![Numeric features vs target](reports/figures/02_numeric_vs_target.png)
+![Lead time and seasonality](reports/figures/02_leadtime_seasonality.png)
+![log1p before and after](reports/figures/02b_log1p_before_after.png)
+![Pairplot](reports/figures/02b_pairplot.png)
+![PCA](reports/figures/02b_pca.png)
+
+**Models (NB 03)**
+
+![Default train vs validation](reports/figures/03_default_train_vs_val.png)
+![Tuning search](reports/figures/03_tuning_search.png)
+![Default vs tuned](reports/figures/03_default_vs_tuned.png)
+![With and without new features](reports/figures/03_with_without_features.png)
+
+**Evaluation and explainability (NB 04)**
+
+![Test evaluation](reports/figures/04_test_evaluation.png)
+![Calibration and threshold](reports/figures/04_calibration_threshold.png)
+![Reliability](reports/figures/04_test_reliability.png)
+![Risk by class](reports/figures/04_risk_by_class.png)
+![SHAP global bar](reports/figures/04_shap_global_bar.png)
+![SHAP beeswarm](reports/figures/04_shap_beeswarm.png)
+![SHAP local 1](reports/figures/04_shap_local_1.png)
+![SHAP local 2](reports/figures/04_shap_local_2.png)
+![SHAP local 3](reports/figures/04_shap_local_3.png)

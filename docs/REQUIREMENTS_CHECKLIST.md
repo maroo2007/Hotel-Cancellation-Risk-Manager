@@ -44,6 +44,14 @@ NB = notebook in `notebooks/`. Section numbers match the headings inside each no
 | D: explain what each figure shows | an "Observation" cell under every figure in NB 02 |
 | D: relate findings to feature design and risks | the *consequence* and *risk* columns of the findings table |
 
+### Optional EDA items (NB 02b)
+| Optional item | Where |
+|---|---|
+| Skewness, kurtosis, useful transformations | NB 02 (skewness/kurtosis table) + NB 02b (`log1p` before/after, `02b_skew_before_after_log1p.csv`) |
+| Pairplot | NB 02b › *Pairplot* (`02b_pairplot.png`) |
+| PCA | NB 02b › *PCA* (`02b_pca.png`, `02b_pca_variance.csv`, `02b_pca_loadings.csv`) |
+| Automated EDA report | `reports/02b_automated_eda_report.html` (ydata-profiling) |
+
 ## 04 Data Preprocessing (NB 03)
 | Requirement | Where |
 |---|---|
@@ -106,4 +114,4 @@ NB = notebook in `notebooks/`. Section numbers match the headings inside each no
 | Baseline/tuned comparison, error analysis, reliability, XAI | NB 03, NB 04 |
 | Saved model | `models/` |
 | Working app + launch guide | `app/app.py`, README §5 |
-| Short demo | **to do by the team:** record a 2–3 minute screen video of the app (form → HIGH risk case → invalid input → CSV batch) |
+| Short demo | `demo/app_demo.mp4` (72 s): form → HIGH-risk case → low-risk case → invalid input → batch CSV → metrics and leakage; see `demo/README.md` |

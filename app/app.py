@@ -19,6 +19,53 @@ import hotel_features as hf  # noqa: E402
 
 st.set_page_config(page_title="Hotel Cancellation Risk Manager", page_icon="🏨", layout="wide")
 
+# ------------------------------------------------------------------ vintage hotel theme
+CREAM, PARCH, BURG, GOLD, FOREST, INK = "#F5EDDC", "#EADFC5", "#6B1E2A", "#B8923A", "#2F4A3A", "#2B1D14"
+st.markdown(f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+html, body, .stApp, [data-testid="stMarkdownContainer"], label, p, li, td, th {{
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; color: {INK}; }}
+.stApp {{ background: {CREAM}; font-size: 1.12rem; }}
+[data-testid="stHeader"] {{ background: transparent; }}
+h1, h2, h3, h4 {{ font-family: 'Playfair Display', Georgia, serif !important; color: {BURG} !important; letter-spacing: .02em; }}
+h3 {{ border-bottom: 1px solid {GOLD}; padding-bottom: .25rem; }}
+[data-testid="stSidebar"] {{ background: {BURG}; border-right: 4px double {GOLD}; }}
+[data-testid="stSidebar"] * {{ color: {CREAM} !important; }}
+[data-testid="stSidebar"] h2 {{ font-family: 'Playfair Display', serif; color: {GOLD} !important; }}
+[data-testid="stSidebar"] [data-testid="stSlider"] [role="group"] > div > div[data-rac]:not([data-orientation]) {{ background: {GOLD} !important; border: 2px solid {CREAM} !important; width: 16px !important; height: 16px !important; }}
+[data-testid="stSidebar"] [data-testid="stSlider"] [role="group"] > div > div:first-child {{ background: {GOLD} !important; }}
+[data-testid="stSidebar"] [data-baseweb="slider"] div[role="slider"] {{ background: {GOLD} !important; border: 2px solid {CREAM} !important; }}
+[data-testid="stSidebar"] [data-baseweb="slider"] > div > div {{ background: rgba(245,237,220,.35) !important; }}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {{ color: {CREAM} !important; opacity: 1 !important; }}
+[data-testid="stSidebar"] [data-testid="stSliderThumbValue"] {{ color: {GOLD} !important; }}
+.hero {{ text-align: center; padding: 1.6rem 1rem 1.2rem; margin-bottom: 1rem; border: 1px solid {GOLD};
+        outline: 1px solid {GOLD}; outline-offset: 5px; background: {PARCH}; }}
+.hero .stars {{ color: {GOLD}; letter-spacing: .5em; font-size: .9rem; }}
+.hero h1 {{ font-size: 2.5rem; margin: .2rem 0; color: {BURG} !important; }}
+.hero .sub {{ font-style: italic; font-size: 1.15rem; color: {INK}; }}
+.hero .rule {{ width: 140px; height: 1px; background: {GOLD}; margin: .7rem auto; }}
+.stTabs [data-baseweb="tab-list"] {{ gap: 1.5rem; border-bottom: 1px solid {GOLD}; }}
+.stTabs [data-baseweb="tab"] {{ font-family: 'Playfair Display', serif; font-size: 1.05rem; color: {INK}; }}
+.stTabs [aria-selected="true"] {{ color: {BURG} !important; }}
+.stTabs [data-baseweb="tab-highlight"] {{ background-color: {BURG} !important; }}
+[data-testid="stForm"] {{ background: {PARCH}; border: 1px solid {GOLD}; border-radius: 2px; padding: 1.2rem; }}
+.stFormSubmitButton > button, .stDownloadButton > button {{ background: {BURG}; color: {CREAM}; border: 1px solid {GOLD};
+    border-radius: 2px; font-family: 'Playfair Display', serif; letter-spacing: .08em; text-transform: uppercase; padding: .55rem 1.6rem; }}
+.stFormSubmitButton > button:hover, .stDownloadButton > button:hover {{ background: {GOLD}; color: {INK}; border-color: {BURG}; }}
+.stFormSubmitButton > button p, .stDownloadButton > button p {{ color: {CREAM} !important; }}
+.stFormSubmitButton > button:hover p, .stDownloadButton > button:hover p {{ color: {INK} !important; }}
+[data-testid="stMetricValue"] {{ font-family: 'Playfair Display', serif; color: {BURG}; font-size: 3rem; }}
+[data-baseweb="select"] > div, [data-baseweb="input"], [data-baseweb="base-input"] {{ background: {CREAM} !important; border-radius: 2px !important; }}
+.stProgress > div > div > div {{ background-color: {BURG} !important; }}
+.keycard {{ border: 1px solid {GOLD}; outline: 1px solid {GOLD}; outline-offset: 4px; padding: .9rem 1.1rem; margin: .8rem 0; background: {CREAM}; }}
+.keycard .tag {{ font-family: 'Playfair Display', serif; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }}
+.keycard.high {{ border-left: 8px solid {BURG}; }} .keycard.high .tag {{ color: {BURG}; }}
+.keycard.low  {{ border-left: 8px solid {FOREST}; }} .keycard.low .tag {{ color: {FOREST}; }}
+.footer {{ text-align: center; color: {BURG}; font-style: italic; margin-top: 2rem; padding-top: .8rem; border-top: 1px solid {GOLD}; }}
+</style>
+""", unsafe_allow_html=True)
+
 FRIENDLY = {  # plain-language names for the explanation
     "lead_time": "Lead time (days booked in advance)", "deposit_type": "Deposit type", "country": "Guest country",
     "market_segment": "Market segment", "total_of_special_requests": "Special requests",
@@ -86,7 +133,7 @@ def explain(frame: pd.DataFrame) -> pd.Series:
 
 
 # ------------------------------------------------------------------ sidebar
-st.sidebar.header("Settings")
+st.sidebar.header("Front desk settings")
 threshold = st.sidebar.slider("Alert threshold", 0.05, 0.95, float(round(meta["threshold"], 2)), 0.01,
                               help="Bookings at or above this value are flagged as high risk. "
                                    f"Default {meta['threshold']:.2f} = best F1 on training data.")
@@ -94,9 +141,15 @@ st.sidebar.caption(f"Model: **{meta['model']}** · test ROC-AUC **{meta['metrics
                    f"recall **{meta['metrics']['test']['Recall']:.2f}** · precision **{meta['metrics']['test']['Precision']:.2f}**")
 st.sidebar.caption("✅ App uses the same input schema as the trained pipeline" if SCHEMA_OK else "⚠️ Schema mismatch")
 
-st.title("🏨 Hotel Cancellation Risk Manager")
-st.write("Estimate how likely a **new booking is to be cancelled**, see **why**, and decide whether to follow up. "
-         "Decision support only: the hotel staff decides what to do.")
+st.markdown("""
+<div class="hero">
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <h1>Hotel Cancellation Risk Manager</h1>
+  <div class="rule"></div>
+  <div class="sub">The reservations desk's trusted concierge: how likely is a new booking to be cancelled, and why?</div>
+  <div class="sub" style="font-size:.95rem;margin-top:.4rem">Decision support only: the hotel staff decides what to do.</div>
+</div>
+""", unsafe_allow_html=True)
 
 tab1, tab2, tab3 = st.tabs(["Single booking", "Batch (CSV upload)", "About the model"])
 
@@ -165,19 +218,26 @@ with tab1:
                 st.metric(f"Cancellation {SCORE_WORD}", f"{risk:.0%}")
                 st.progress(min(max(risk, 0.0), 1.0))
                 if high:
-                    st.error(f"**HIGH RISK** (≥ {threshold:.2f}). Suggested action: confirm the booking with the guest, "
-                             "send a reminder, or consider a deposit / overbooking buffer.")
+                    st.markdown(f'<div class="keycard high"><span class="tag">High risk</span> (≥ {threshold:.2f})<br>'
+                                'Suggested action: confirm the booking with the guest, send a reminder, '
+                                'or consider a deposit / overbooking buffer.</div>', unsafe_allow_html=True)
                 else:
-                    st.success(f"**Low risk** (< {threshold:.2f}). No special action needed.")
+                    st.markdown(f'<div class="keycard low"><span class="tag">Low risk</span> (&lt; {threshold:.2f})<br>'
+                                'No special action needed.</div>', unsafe_allow_html=True)
                 st.caption(f"Lead time: {lead_time} days · average cancellation rate in training: {meta['base_rate_train']:.0%}")
             with b:
                 contrib = explain(frame)
                 top = contrib.head(8)[::-1]
-                fig, ax = plt.subplots(figsize=(7, 3.6))
-                ax.barh(top.index, top.values, color=["#E8574C" if v > 0 else "#4C9BE8" for v in top.values])
-                ax.axvline(0, color="k", lw=0.8)
-                ax.set_xlabel("effect on the model score (red = raises risk, blue = lowers risk)")
-                ax.set_title("Why this result? (SHAP)")
+                fig, ax = plt.subplots(figsize=(7, 3.6), facecolor=CREAM)
+                ax.set_facecolor(CREAM)
+                ax.barh(top.index, top.values, color=[BURG if v > 0 else FOREST for v in top.values])
+                ax.axvline(0, color=INK, lw=0.8)
+                for sp in ("top", "right"):
+                    ax.spines[sp].set_visible(False)
+                for sp in ("left", "bottom"):
+                    ax.spines[sp].set_color(GOLD)
+                ax.set_xlabel("effect on the model score (burgundy = raises risk, green = lowers risk)")
+                ax.set_title("Why this result? (SHAP)", fontfamily="serif", color=BURG)
                 plt.tight_layout()
                 st.pyplot(fig)
                 st.markdown("**In plain words:**")
@@ -239,3 +299,5 @@ with tab3:
              "the hotels' past process, not a rule that deposits cause cancellations.\n"
              "- Country may be updated at check-in; treat its influence with care.\n"
              "- Decision support only. Never refuse or cancel a booking automatically based on this score.")
+
+st.markdown('<div class="footer">★ Hotel Cancellation Risk Manager · decision support, never a reason to refuse a guest ★</div>', unsafe_allow_html=True)

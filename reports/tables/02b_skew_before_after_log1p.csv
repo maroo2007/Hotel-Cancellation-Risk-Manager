@@ -1,0 +1,9 @@
+feature,skew_before,skew_log1p,reduces_skew
+lead_time,1.43,-0.72,True
+total_nights,2.95,0.22,True
+total_guests,0.85,-0.04,True
+adr,0.88,-3.58,False
+days_in_waiting_list,19.47,10.71,True
+previous_cancellations,34.33,10.41,True
+previous_bookings_not_canceled,20.46,6.98,True
+total_of_special_requests,1.08,0.44,True
