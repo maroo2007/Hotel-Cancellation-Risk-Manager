@@ -34,3 +34,14 @@ Untouched: all of `src/`, `models/`, `data/`, notebooks 01 to 04, and every orig
 | `docs/DISCUSSION_GUIDE.md` | removed an untested number (leakage AUC "0.99"), clarified the CV vs test sentence, explained why the example risk changes with today's date, corrected the feature count |
 | `docs/diagrams/ml_workflow.png` | "9 features created" corrected to 10 |
 | `README.md` | Python version note, bonus notebook 02b marked optional, demo length |
+
+## Added: "Beat the AI" game tab
+| Path | What |
+|---|---|
+| `app/game/game.html` | the game: guess a real test booking, the AI's sealed answer opens, the real outcome is stamped, SHAP reasons explain the AI's call; pen-writing animation and sound effects made in the browser |
+| `src/make_game_pool.py` | builds `data/game/game_pool.json`: 150 cancelled + 150 stayed bookings from the same untouched test split (random_state=42), with the model's probability and top SHAP reasons |
+| `app/app.py` | fourth tab "Beat the AI"; fonts now load from `app/static/fonts/` instead of Google Fonts, so the app works offline |
+| `.streamlit/config.toml` | `enableStaticServing = true` to serve the bundled fonts |
+| `app/static/fonts/` | Playfair Display and Cormorant Garamond (SIL Open Font License, `OFL.txt`) |
+
+Untouched: the model, the data, the notebooks and their results.

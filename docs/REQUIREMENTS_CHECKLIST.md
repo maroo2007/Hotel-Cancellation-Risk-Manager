@@ -115,3 +115,4 @@ NB = notebook in `notebooks/`. Section numbers match the headings inside each no
 | Saved model | `models/` |
 | Working app + launch guide | `app/app.py`, README §5 |
 | Short demo | `demo/app_demo.mp4` (72 s): form → HIGH-risk case → low-risk case → invalid input → batch CSV → metrics and leakage; see `demo/README.md` |
+| Extra: interactive game | "Beat the AI" tab (`app/game/game.html`, data from `src/make_game_pool.py`): the player competes with the model on 300 real test bookings, with the SHAP reasons shown after each round |

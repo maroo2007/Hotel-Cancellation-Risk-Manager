@@ -2,6 +2,7 @@
 
 Run from the project root:   streamlit run app/app.py
 """
+import base64
 import json
 import sys
 from datetime import date, timedelta
@@ -12,6 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -23,7 +25,9 @@ st.set_page_config(page_title="Hotel Cancellation Risk Manager", page_icon="🏨
 CREAM, PARCH, BURG, GOLD, FOREST, INK = "#F5EDDC", "#EADFC5", "#6B1E2A", "#B8923A", "#2F4A3A", "#2B1D14"
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+@font-face {{ font-family: 'Playfair Display'; src: url('app/static/fonts/PlayfairDisplay.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }}
+@font-face {{ font-family: 'Cormorant Garamond'; src: url('app/static/fonts/CormorantGaramond.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }}
+@font-face {{ font-family: 'Cormorant Garamond'; font-style: italic; src: url('app/static/fonts/CormorantGaramond-Italic.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }}
 html, body, .stApp, [data-testid="stMarkdownContainer"], label, p, li, td, th {{
     font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; color: {INK}; }}
 .stApp {{ background: {CREAM}; font-size: 1.12rem; }}
@@ -151,7 +155,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-tab1, tab2, tab3 = st.tabs(["Single booking", "Batch (CSV upload)", "About the model"])
+tab1, tab2, tab3, tab4 = st.tabs(["Single booking", "Batch (CSV upload)", "About the model", "Beat the AI"])
 
 # ------------------------------------------------------------------ single booking
 with tab1:
@@ -299,5 +303,36 @@ with tab3:
              "the hotels' past process, not a rule that deposits cause cancellations.\n"
              "- Country may be updated at check-in; treat its influence with care.\n"
              "- Decision support only. Never refuse or cancel a booking automatically based on this score.")
+
+# ------------------------------------------------------------------ game
+@st.cache_data
+def game_page(threshold_value: float) -> str | None:
+    """The 'Beat the AI' game as one self-contained HTML page: fonts and bookings are inlined, so it works offline."""
+    pool_path = ROOT / "data" / "game" / "game_pool.json"
+    if not pool_path.exists():
+        return None
+    fonts = ROOT / "app" / "static" / "fonts"
+    def face(family, file, style="normal", weight="400 900"):
+        data = base64.b64encode((fonts / file).read_bytes()).decode()
+        return (f"@font-face{{font-family:'{family}';font-style:{style};font-weight:{weight};"
+                f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
+    css = "\n".join([face("Playfair Display", "PlayfairDisplay.woff2"),
+                     face("Cormorant Garamond", "CormorantGaramond.woff2", weight="300 700"),
+                     face("Cormorant Garamond", "CormorantGaramond-Italic.woff2", "italic", "300 700")])
+    page = (ROOT / "app" / "game" / "game.html").read_text(encoding="utf-8")
+    return (page.replace("/*__FONTS__*/", css)
+                .replace("/*__DATA__*/null", pool_path.read_text(encoding="utf-8"))
+                .replace("/*__THRESHOLD__*/0.357", f"{threshold_value:.4f}"))
+
+
+with tab4:
+    page = game_page(float(threshold))
+    if page is None:
+        st.warning("The game's bookings are missing. Build them once with `python src/make_game_pool.py` (about 10 minutes).")
+    else:
+        if hasattr(st, "iframe"):  # newer Streamlit: sizes itself to the game screen
+            st.iframe(page, height="content")
+        else:  # older Streamlit
+            components.html(page, height=1060, scrolling=True)
 
 st.markdown('<div class="footer">★ Hotel Cancellation Risk Manager · decision support, never a reason to refuse a guest ★</div>', unsafe_allow_html=True)

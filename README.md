@@ -47,7 +47,8 @@ Hotel-Cancellation-Risk-Manager/
 ├── data/
 │   ├── raw/hotel_bookings.csv          ← original dataset (unchanged)
 │   ├── processed/hotel_bookings_clean.csv  ← output of Notebook 01
-│   └── sample/sample_bookings.csv      ← example file for the app's batch tab
+│   ├── sample/sample_bookings.csv      ← example file for the app's batch tab
+│   └── game/game_pool.json             ← 300 test bookings for the "Beat the AI" tab
 ├── notebooks/                    ← run in order 01 → 04
 │   ├── 01_Problem_Data_Understanding_Cleaning.ipynb
 │   ├── 02_EDA.ipynb
@@ -57,15 +58,18 @@ Hotel-Cancellation-Risk-Manager/
 ├── src/
 │   ├── hotel_features.py         ← shared code: cleaning, feature engineering, pipeline, input validation
 │   ├── predict.py                ← loads the saved model and scores example bookings (inference test)
+│   ├── make_game_pool.py         ← builds data/game/game_pool.json for the game tab (~10 min, SHAP)
 │   └── train_final_model.py      ← rebuilds the saved model on your own machine (~1 min)
 ├── models/
 │   ├── hotel_cancel_model.joblib ← full fitted pipeline + calibrator + threshold
 │   ├── model_metadata.json       ← input schema, categories, metrics, versions
 │   └── selection.json            ← chosen model and hyper-parameters (from Notebook 03)
 ├── app/
-│   └── app.py                    ← Streamlit application (vintage-hotel theme)
+│   ├── app.py                    ← Streamlit application (vintage-hotel theme)
+│   ├── game/game.html            ← the "Beat the AI" game (HTML + JavaScript, sounds made in the browser)
+│   └── static/fonts/             ← bundled fonts (SIL Open Font License), so the app looks the same offline
 ├── .streamlit/
-│   └── config.toml               ← app colours and font
+│   └── config.toml               ← app colours, font, static file serving for the bundled fonts
 └── reports/
     ├── 02b_automated_eda_report.html ← automated EDA report (open in a browser)
     ├── figures/                  ← every plot from the notebooks (PNG)
@@ -149,6 +153,8 @@ Your browser opens at **http://localhost:8501**. Then:
 * **Single booking** tab: fill in the form and click **Estimate cancellation risk**.
 * **Batch (CSV upload)** tab: upload `data/sample/sample_bookings.csv`, or your own file with the same columns, and download the scored results.
 * **About the model** tab: metrics, removed leakage columns, limitations.
+* **Beat the AI** tab: a game. You and the model guess the same real test bookings (5, 10 or 20 rounds, mixed or hard only); after each guess the AI's sealed answer opens, the real outcome is stamped on the booking, and the top SHAP reasons explain the AI's call. The AI says "cancel" when the risk is at or above the sidebar threshold. Turn the sound on in the game for the pen, stamp and bell effects.
+* Everything works with no internet: the fonts are bundled in `app/static/fonts/` and the game's sounds are generated in the browser.
 * The sidebar lets you move the decision threshold.
 
 > **If the app says the model cannot be loaded** (for example a different scikit-learn version), rebuild it on your machine. It takes about 1 minute and gives the same results:

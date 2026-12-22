@@ -8,3 +8,5 @@ font = "serif"
 
 [server]
 headless = true
+# serves app/static (the bundled fonts) so the app looks the same with no internet
+enableStaticServing = true
