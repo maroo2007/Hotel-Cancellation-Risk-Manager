@@ -1,0 +1,10 @@
+# Light requirements for running only the Streamlit app (used by Streamlit Community Cloud).
+# The full project (notebooks + bonus) uses the requirements.txt in the repo root.
+# scikit-learn is pinned because the saved model was created with this version.
+scikit-learn==1.9.1
+numpy>=2.0
+pandas>=2.2
+joblib>=1.4
+matplotlib>=3.8
+shap>=0.46
+streamlit>=1.40

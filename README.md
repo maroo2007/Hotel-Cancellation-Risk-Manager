@@ -174,6 +174,18 @@ Run them in order 01 → 04. Notebook 04 takes about 10 minutes because of SHAP.
 
 The bonus notebook `02b_EDA_Bonus.ipynb` is optional. Its automated report uses `ydata-profiling`, which needs Python 3.13 or older; on Python 3.14 `pip` skips it automatically, and everything else still works.
 
+### 5.5 Deploy online (Streamlit Community Cloud, free)
+
+The app can be put online so anyone can open it from a link.
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with the GitHub account that owns this repository.
+2. Click **Create app** → **Deploy a public app from GitHub**.
+3. Repository: `maroo2007/Hotel-Cancellation-Risk-Manager`, branch: `main`, main file path: `app/app.py`.
+4. Optional: in **Advanced settings**, choose Python **3.12** or **3.13**.
+5. Click **Deploy**. The first build takes a few minutes.
+
+Community Cloud installs `app/requirements.txt` (the file next to the app takes priority over the root file). It contains only what the app needs, without the notebook and bonus libraries, so the build is faster. The app uses about 0.9 GB of memory, which fits the free tier.
+
 ---
 
 ## 6. Responsible use
