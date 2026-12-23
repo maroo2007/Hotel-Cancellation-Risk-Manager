@@ -12,6 +12,37 @@
 | **Benefit** | استفدنا إيه في المشروع؟ |
 | **Limitations** | حدود الطريقة دي إيه؟ |
 
+
+### الدليل ده ماشي إزاي مع النوت بوك المجمعة؟
+
+افتحوا **`notebooks/00_Full_Project.ipynb`** وإنتو بتناقشوا: فيها المشروع كله بنفس أرقام الريكويرمنتس (01 → 08)، وفي أولها فهرس تدوس عليه يوديك للجزء، وكل سطر كود عليه تعليق بيقول بيعمل إيه.
+الجدول ده بيقولك كل بند في الدليل تلاقيه فين في النوت بوك:
+
+| البند في الدليل | القسم في `00_Full_Project.ipynb` |
+|---|---|
+| 1. الـ Leakage | 01.4 |
+| 2. قراءة الملف والـ missing markers | 01.1 و 02.1 |
+| 3. Data cleaning | 02.1 → 02.5 |
+| 4. Feature engineering | 04.3 |
+| 5. Preprocessing | 04.4 |
+| 6. الـ Pipeline الكامل | 04.4 و 05.2 |
+| 7. تقسيم البيانات (Train / Test) | 04.2 |
+| 8. Cross-Validation | 05.2 |
+| 9. اختيار 3 موديلات مختلفة | 05.1 و 05.4 |
+| 10. Hyperparameter tuning | 05.5 |
+| 11. اختيار الموديل النهائي | 05.6 و 05.7 |
+| 12. Out-of-fold predictions + Isotonic calibration | 06.2 |
+| 13. اختيار الـ Threshold | 06.2 |
+| 14. تقييم الـ test مرة واحدة | 06.3 |
+| 15. Metrics | 06.3 |
+| 16. Error analysis | 06.4 |
+| 17. Time-shift check | 06.5 |
+| 18. SHAP | 07.1 و 07.3 |
+| 19. Permutation importance | 07.2 |
+| 20. حفظ الموديل والتأكد منه | 08.1 |
+| 21 → 23. الـ App (التحقق والتنبؤ والـ Batch) | 08.2 |
+| لعبة Beat the AI | 08.3 |
+
 ---
 
 ## 0. قبل أي سؤال: احفظ دول
@@ -454,6 +485,7 @@ st.download_button("Download results", out.to_csv(index=False).encode(), "risk_s
 
 | لو سألوك عن | افتح |
 |---|---|
+| أي جزء في المشروع (كله في ملف واحد بالترتيب) | `notebooks/00_Full_Project.ipynb` |
 | التنضيف والـ leakage والـ features والـ pipeline | `src/hotel_features.py` |
 | التقسيم والـ CV والمقارنة والـ tuning | `notebooks/03_Preprocessing_and_Modeling.ipynb` |
 | الـ test والـ calibration والـ SHAP | `notebooks/04_Evaluation_Reliability_XAI.ipynb` |

@@ -45,3 +45,13 @@ Untouched: all of `src/`, `models/`, `data/`, notebooks 01 to 04, and every orig
 | `app/static/fonts/` | Playfair Display and Cormorant Garamond (SIL Open Font License, `OFL.txt`) |
 
 Untouched: the model, the data, the notebooks and their results.
+
+## Added: one notebook for the discussion, and comments on every code line
+| Path | What |
+|---|---|
+| `notebooks/00_Full_Project.ipynb` | the five notebooks in one file, in the requirements' order (01 → 08), with a clickable contents list; section 08 adds the app, a batch-scoring example and the game; run top to bottom with no errors |
+| `notebooks/01` → `04`, `02b` | a simple English comment above every code line. Only comments were added: a script checked that the code of every cell is unchanged (same Python syntax tree, same lines) |
+| `src/build_full_notebook.py` | rebuilds `00_Full_Project.ipynb` from the five notebooks |
+| `RUN_APP.bat` | Windows launcher: installs `app/requirements.txt` and starts the app |
+| `docs/DISCUSSION_GUIDE.md` | a table that maps each guide section to its section in `00_Full_Project.ipynb` |
+| `docs/screenshots/game_*.png` | screenshots of the game, used in section 08.3 |

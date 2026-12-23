@@ -33,6 +33,7 @@ Decision threshold = **0.357**. It was chosen as the threshold with the best F1 
 ```
 Hotel-Cancellation-Risk-Manager/
 ├── README.md                     ← this file (workflow, provenance, launch guide)
+├── RUN_APP.bat                   ← Windows: double-click to install the app libraries and open the app
 ├── requirements.txt              ← dependencies
 ├── docs/
 │   ├── REQUIREMENTS_CHECKLIST.md ← every requirement → where it is answered
@@ -50,6 +51,7 @@ Hotel-Cancellation-Risk-Manager/
 │   ├── sample/sample_bookings.csv      ← example file for the app's batch tab
 │   └── game/game_pool.json             ← 300 test bookings for the "Beat the AI" tab
 ├── notebooks/                    ← run in order 01 → 04
+│   ├── 00_Full_Project.ipynb     ← all notebooks in one file, sections 01 → 08 like the requirements (for the discussion)
 │   ├── 01_Problem_Data_Understanding_Cleaning.ipynb
 │   ├── 02_EDA.ipynb
 │   ├── 02b_EDA_Bonus.ipynb       ← optional EDA items: log1p, pairplot, PCA, automated report
@@ -59,6 +61,7 @@ Hotel-Cancellation-Risk-Manager/
 │   ├── hotel_features.py         ← shared code: cleaning, feature engineering, pipeline, input validation
 │   ├── predict.py                ← loads the saved model and scores example bookings (inference test)
 │   ├── make_game_pool.py         ← builds data/game/game_pool.json for the game tab (~10 min, SHAP)
+│   ├── build_full_notebook.py    ← rebuilds notebooks/00_Full_Project.ipynb from the five notebooks
 │   └── train_final_model.py      ← rebuilds the saved model on your own machine (~1 min)
 ├── models/
 │   ├── hotel_cancel_model.joblib ← full fitted pipeline + calibrator + threshold
@@ -148,6 +151,8 @@ pip install -r requirements.txt
 streamlit run app/app.py
 ```
 
+On Windows you can instead double-click **`RUN_APP.bat`**: it installs the app's libraries (`app/requirements.txt`) and starts the app.
+
 Your browser opens at **http://localhost:8501**. Then:
 
 * **Single booking** tab: fill in the form and click **Estimate cancellation risk**.
@@ -177,6 +182,8 @@ jupyter notebook notebooks/
 ```
 
 Run them in order 01 → 04. Notebook 04 takes about 10 minutes because of SHAP.
+
+**For the discussion, open `notebooks/00_Full_Project.ipynb`.** It holds all five notebooks in one file, split into the same sections as the requirements (01 → 08), with a clickable contents list at the top and a comment on every code line. Its outputs are saved, so you do not need to run it; running it all takes about 20 minutes. After editing any of the five notebooks, rebuild it with `python src/build_full_notebook.py`.
 
 The bonus notebook `02b_EDA_Bonus.ipynb` is optional. Its automated report uses `ydata-profiling`, which needs Python 3.13 or older; on Python 3.14 `pip` skips it automatically, and everything else still works.
 
